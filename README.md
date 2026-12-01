@@ -1,21 +1,34 @@
-## Mosquito Sensor using Arduino as a listening device (UT-DIY Diagnostic Lab)
+# Mosquito Sensor: Identifying Mosquitoes by Sound
 
-#### Working design using ATMEGA2560 : ATMEGA-Mosquito-Sensor-v1.ino
+An Arduino-based listening device that records mosquito wing beats so species and sex can be identified from their audio signatures.
 
-#### Initial attempt at using Arduino Zero (32 bit microcontroller) : Sketches under AZ-* folders
+Built in 2017 as a student researcher with Dr. Timothy Riedel at the UT Austin DIY Diagnostics Lab.
 
-#### Goals:
-   * Construct Arduino based mosquito listening device. Microphone with preamplifier connected to Arduino Zero analog in port (Analog to digital convertor input). Digital samples from ADC stored in SD Card in WAVE format.
-   * Analyze WAV files using FFT spectrograms to identify type and sex of mosquitos
+## Goals
 
-#### Challenges:
-   * There are many example designs on the web to record audio onto an SD card. However they use the Arduino Uno with a different kind of microcontroller compared to the Arduino Zero.
-   * Lot of power supply noise, eliminated by having a separate power supply for the microphone amplifier
-   * Microphone hiss, reduced by audio processing program (Audacity)
-   
-#### ATMEGA-Arduino Listening Device
-![pic](/images/device.jpg)
+- Build an Arduino listening device: a microphone and preamplifier feed the Arduino's analog-to-digital converter, and the samples are saved to an SD card as WAV files
+- Analyze the recordings with FFT spectrograms to identify the type and sex of each mosquito
 
-#### Sample Spectrogram
-![pic](/images/spectrogram.png)
+## Device and results
 
+| ATmega Arduino listening device | Sample spectrogram |
+|---|---|
+| ![The Arduino listening device](/images/device.jpg) | ![A spectrogram of a recording](/images/spectrogram.png) |
+
+## Challenges
+
+- Most online examples for recording audio to an SD card target the Arduino Uno, which uses a different microcontroller than the Arduino Zero
+- Power supply noise was eliminated by giving the microphone amplifier its own supply
+- Microphone hiss was reduced in post-processing with Audacity
+
+## Code
+
+| Path | Contents |
+|---|---|
+| `ATMEGA-Mosquito-Sensor-v1.ino` | Working design on the ATmega2560 |
+| `AZ-*` | Earlier experiments on the 32-bit Arduino Zero (ADC timing, SD card writes, audio recording) |
+| `APC_18_DigitalAudioRec_v3.ino` | Digital audio recording sketch |
+
+## Tools
+
+Arduino (C++), ATmega2560, Arduino Zero, SoX, Audacity
